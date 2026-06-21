@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Customer Success Agent Panel</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <main class="agent">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Site-Aware Agent</p>
+          <h1>AI Customer Success Agent</h1>
+          <p id="siteSummary">Open this panel on a CRM, support, or customer page to capture context.</p>
+        </div>
+        <img src="assets/ai-cs-visual.png" alt="" />
+      </section>
+
+      <section class="context-card">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Current Site</p>
+            <h2 id="pageTitle">No page captured yet</h2>
+          </div>
+          <span id="siteBadge">Waiting</span>
+        </div>
+        <p id="pageUrl" class="url-line">Open the extension on any webpage.</p>
+        <div class="context-actions">
+          <button id="useSelection" type="button">Use selection</button>
+          <button id="analyzePage" type="button">Analyze page</button>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <article>
+          <span>Risk</span>
+          <strong id="riskValue">--</strong>
+        </article>
+        <article>
+          <span>Intent</span>
+          <strong id="intentValue">--</strong>
+        </article>
+        <article>
+          <span>Action</span>
+          <strong id="actionValue">--</strong>
+        </article>
+      </section>
+
+      <section class="tabs" aria-label="Agent views">
+        <button class="tab active" type="button" data-view="brief">Brief</button>
+        <button class="tab" type="button" data-view="signals">Signals</button>
+        <button class="tab" type="button" data-view="draft">Draft</button>
+      </section>
+
+      <section id="briefView" class="view active">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">AI Brief</p>
+            <h2>Recommended next step</h2>
+          </div>
+        </div>
+        <p id="briefText">
+          Capture a page to generate a customer success brief from visible context.
+        </p>
+      </section>
+
+      <section id="signalsView" class="view">
+        <ul id="signalList" class="signal-list"></ul>
+      </section>
+
+      <section id="draftView" class="view">
+        <label for="toneSelect">Tone</label>
+        <select id="toneSelect">
+          <option value="executive">Executive</option>
+          <option value="warm">Warm</option>
+          <option value="direct">Direct</option>
+        </select>
+        <textarea id="draftText" spellcheck="true"></textarea>
+        <button id="copyDraft" type="button">Copy draft</button>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="panel.js"></script>
+  </body>
+</html>
